@@ -1,20 +1,15 @@
 """
 Script que carga un fichero de configuración oculto (.theme.conf)
 y aplica una combinación de colores para mostrar texto en pantalla.
-El usuario puede cambiar el color principal de texto desde el menú
-o editar .theme.conf externamente; los cambios se recargan en cada acción.
+El usuario puede cambiar el tema (skin) desde el menú.
 """
 
 import configparser
 import os
 import subprocess
-import sys
 
 # Nombre del fichero oculto de configuración
 NOMBRE_CONFIG = ".theme.conf"
-
-# Colores disponibles (en orden para el menú)
-LISTA_COLORES = ["negro", "rojo", "verde", "amarillo", "azul", "magenta", "cyan", "blanco"]
 
 # Temas predefinidos (skins)
 # Cada tema define: colores de texto, colores de fondo y opciones
@@ -263,32 +258,6 @@ def cambiar_tema(config, ruta_config):
     except ValueError:
         print("\n  Entrada no válida.")
 
-
-""" def cambiar_color_texto(config, ruta_config):
-    # Permite al usuario elegir un nuevo color principal de texto.
-    print()
-    print(formato(config, "subtitulo", ">> Selecciona el nuevo color principal de texto:"))
-    print()
-    for i, color in enumerate(LISTA_COLORES, start=1):
-        muestra = COLORES_TEXTO[color] + NEGRITA + f"  {i}. {color}" + RESET
-        print(muestra)
-    print()
-
-    try:
-        opcion = int(input("  Elige un número (1-8): "))
-        if 1 <= opcion <= len(LISTA_COLORES):
-            nuevo_color = LISTA_COLORES[opcion - 1]
-            config.set("colores", "texto", nuevo_color)
-            # Al cambiar un color individual, el tema pasa a "personalizado"
-            if not config.has_section("tema"):
-                config.add_section("tema")
-            config.set("tema", "activo", "personalizado")
-            guardar_configuracion(config, ruta_config)
-            print(f"\n  Color principal de texto cambiado a '{nuevo_color}'.")
-        else:
-            print("\n  Opción fuera de rango.")
-    except ValueError:
-        print("\n  Entrada no válida.") """
 
 
 def mostrar_menu(config):

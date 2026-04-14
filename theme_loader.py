@@ -19,33 +19,25 @@ LISTA_COLORES = ["negro", "rojo", "verde", "amarillo", "azul", "magenta", "cyan"
 # Temas predefinidos (skins)
 # Cada tema define: colores de texto, colores de fondo y opciones
 TEMAS = {
-    "oscuro": {
+    "lago": {
         "colores": {
-            "titulo": "cyan", "subtitulo": "amarillo", "texto": "blanco",
+            "titulo": "cyan", "subtitulo": "amarillo", "texto": "cyan",
             "exito": "verde", "error": "rojo", "aviso": "magenta", "resaltado": "azul",
         },
         "fondo": {"titulo": "negro", "resaltado": "blanco"},
         "opciones": {"negrita": "si", "borde": "si", "caracter_borde": "="},
     },
-    "claro": {
+    "oceano": {
         "colores": {
-            "titulo": "azul", "subtitulo": "magenta", "texto": "negro",
+            "titulo": "azul", "subtitulo": "magenta", "texto": "azul",
             "exito": "verde", "error": "rojo", "aviso": "amarillo", "resaltado": "cyan",
         },
         "fondo": {"titulo": "blanco", "resaltado": "cyan"},
         "opciones": {"negrita": "si", "borde": "si", "caracter_borde": "-"},
     },
-    "oceano": {
-        "colores": {
-            "titulo": "blanco", "subtitulo": "cyan", "texto": "cyan",
-            "exito": "verde", "error": "rojo", "aviso": "amarillo", "resaltado": "blanco",
-        },
-        "fondo": {"titulo": "azul", "resaltado": "azul"},
-        "opciones": {"negrita": "si", "borde": "si", "caracter_borde": "~"},
-    },
     "bosque": {
         "colores": {
-            "titulo": "amarillo", "subtitulo": "verde", "texto": "verde",
+            "titulo": "verde", "subtitulo": "cyan", "texto": "verde",
             "exito": "cyan", "error": "rojo", "aviso": "amarillo", "resaltado": "blanco",
         },
         "fondo": {"titulo": "negro", "resaltado": "verde"},
@@ -58,14 +50,6 @@ TEMAS = {
         },
         "fondo": {"titulo": "rojo", "resaltado": "amarillo"},
         "opciones": {"negrita": "si", "borde": "si", "caracter_borde": "*"},
-    },
-    "minimalista": {
-        "colores": {
-            "titulo": "blanco", "subtitulo": "blanco", "texto": "blanco",
-            "exito": "verde", "error": "rojo", "aviso": "amarillo", "resaltado": "blanco",
-        },
-        "fondo": {},
-        "opciones": {"negrita": "no", "borde": "no", "caracter_borde": ""},
     },
 }
 
@@ -119,10 +103,10 @@ def desocultar_fichero_windows(ruta):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def crear_config_por_defecto(ruta, nombre_tema="oscuro"):
+def crear_config_por_defecto(ruta, nombre_tema="lago"):
     """Crea el fichero .theme.conf con los valores del tema indicado."""
     config = configparser.ConfigParser()
-    tema = TEMAS.get(nombre_tema, TEMAS["oscuro"])
+    tema = TEMAS.get(nombre_tema, TEMAS["lago"])
     config["tema"] = {"activo": nombre_tema}
     config["colores"] = tema["colores"]
     config["fondo"] = tema["fondo"]
@@ -280,8 +264,8 @@ def cambiar_tema(config, ruta_config):
         print("\n  Entrada no válida.")
 
 
-def cambiar_color_texto(config, ruta_config):
-    """Permite al usuario elegir un nuevo color principal de texto."""
+""" def cambiar_color_texto(config, ruta_config):
+    # Permite al usuario elegir un nuevo color principal de texto.
     print()
     print(formato(config, "subtitulo", ">> Selecciona el nuevo color principal de texto:"))
     print()
@@ -304,7 +288,7 @@ def cambiar_color_texto(config, ruta_config):
         else:
             print("\n  Opción fuera de rango.")
     except ValueError:
-        print("\n  Entrada no válida.")
+        print("\n  Entrada no válida.") """
 
 
 def mostrar_menu(config):
@@ -314,10 +298,8 @@ def mostrar_menu(config):
                   f">> MENÚ PRINCIPAL  [Tema: {tema_actual.capitalize()}]"))
     print(formato(config, "texto", "   1. Ver demostración del tema"))
     print(formato(config, "texto", "   2. Cambiar tema (skin)"))
-    print(formato(config, "texto", "   3. Cambiar color principal de texto"))
-    print(formato(config, "texto", "   4. Recargar configuración desde " + NOMBRE_CONFIG))
-    print(formato(config, "texto", "   5. Ver configuración actual"))
-    print(formato(config, "texto", "   6. Salir"))
+    print(formato(config, "texto", "   3. Ver configuración actual"))
+    print(formato(config, "texto", "   4. Salir"))
     print()
 
 
@@ -349,15 +331,8 @@ def main():
             cambiar_tema(config, ruta_config)
             config = cargar_configuracion(ruta_config)
         elif opcion == "3":
-            cambiar_color_texto(config, ruta_config)
-            config = cargar_configuracion(ruta_config)
-        elif opcion == "4":
-            config = cargar_configuracion(ruta_config)
-            print(formato(config, "exito",
-                          "\n  Configuración recargada correctamente."))
-        elif opcion == "5":
             mostrar_configuracion_actual(config)
-        elif opcion == "6":
+        elif opcion == "4":
             print(formato(config, "exito", "\n  ¡Hasta luego!\n"))
             break
         else:

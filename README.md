@@ -30,12 +30,11 @@ python theme_loader.py
 
 | Tema | Texto | Título | Borde | Descripción |
 |------|-------|--------|-------|-------------|
-| **Oscuro** | blanco | cyan sobre negro | `=` | Tema por defecto, clásico terminal oscuro |
+| **Lago** | blanco | cyan sobre negro | `=` | Tema por defecto, clásico terminal oscuro |
 | **Claro** | negro | azul sobre blanco | `-` | Colores pensados para fondos claros |
 | **Océano** | cyan | blanco sobre azul | `~` | Tonos azules y cyan |
 | **Bosque** | verde | amarillo sobre negro | `#` | Tonos verdes y tierra |
 | **Fuego** | amarillo | amarillo sobre rojo | `*` | Tonos cálidos, rojo y amarillo |
-| **Minimalista** | blanco | blanco (sin fondo) | *(sin borde)* | Sin negrita ni decoración |
 
 ## Fichero de configuración `.theme.conf`
 
@@ -46,7 +45,7 @@ En Windows se marca como fichero oculto.
 
 ```ini
 # Colores disponibles: negro, rojo, verde, amarillo, azul, magenta, cyan, blanco
-# Temas disponibles: oscuro, claro, oceano, bosque, fuego, minimalista
+# Temas disponibles: lago, oceano, bosque, fuego
 
 [tema]
 activo = oceano
